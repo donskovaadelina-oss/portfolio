@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-en="Adelina Donskova — Portfolio" data-ru="Аделина Донскова — Портфолио">Adelina Donskova — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/tiktok-sans" rel="stylesheet">
+    
+    <style>
+        /* БАЗОВЫЕ СТИЛИ */
+        :root {
+            --bg-color: #f6f6f6;
+            --text-main: #1a1a1a;
+            --text-secondary: #6e6e73;
+            --nav-bg: rgba(255, 255, 255, 0.72);
+            --accent-black: #000000;
+            --border-light: rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            font-family: 'TikTok Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Класс для плавной смены текста */
+        .fade-text {
+            transition: opacity 0.3s ease;
+        }
+
+        /* НАВИГАЦИЯ */
+        .nav_fixed {
+            position: fixed; top: 24px; left: 0; right: 0;
+            z-index: 1000; display: flex; justify-content: center; padding: 0 20px;
+        }
+
+        .nav_container {
+            background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light); border-radius: 1000px;
+            display: flex; align-items: center; padding: 8px 12px; gap: 8px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .lang-switcher {
+            display: flex; align-items: center; background: rgba(0, 0, 0, 0.04);
+            border-radius: 100px; padding: 2px; margin: 0 4px;
+        }
+
+        .lang-link {
+            text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer;
+            color: var(--text-secondary); padding: 6px 12px; border-radius: 100px;
+            transition: all 0.2s; opacity: 0.7;
+        }
+
+        .lang-link.active { background: #fff; color: var(--accent-black); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); opacity: 1; }
+
+        .nav_link {
+            text-decoration: none; color: var(--text-main); font-weight: 600;
+            font-size: 14px; padding: 10px 16px; border-radius: 100px; transition: background 0.2s;
+        }
+
+        .nav_link:hover { background: rgba(0, 0, 0, 0.04); }
+        .nav_divider { width: 1px; height: 20px; background: var(--border-light); margin: 0 4px; }
+        .nav_btn { background: var(--accent-black); color: #fff !important; padding: 10px 20px; }
+
+        /* HERO СЕКЦИЯ */
+        .hero { padding-top: 180px; padding-bottom: 40px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .hero h1 {
+            font-family: 'EB Garamond', serif; font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px;
+        }
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--text-secondary);
+            line-height: 1.5; max-width: 600px; margin: 0 auto 40px;
+        }
+
+        /* ABOUT СЕКЦИЯ */
+        .about_facts {
+            display: flex; justify-content: center; gap: 64px; margin: 0 auto 80px;
+            max-width: 900px; padding: 0 40px;
+        }
+        .fact_item { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+        .fact_label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); font-weight: 700; opacity: 0.6; }
+        .fact_value { font-family: 'EB Garamond', serif; font-size: 2rem; color: var(--text-main); font-weight: 500; }
+        .fact_divider { width: 1px; height: 40px; background: var(--border-light); align-self: center; }
+
+        /* БЛОК CTA (NEED A COOL WEBSITE) */
+        .config_cta {
+            max-width: 1200px; margin: 0 auto 100px; padding: 80px 40px;
+            background: #fff; border-radius: 64px; text-align: center;
+            border: 1px solid var(--border-light); box-shadow: 0 40px 100px rgba(0, 0, 0, 0.04);
+            position: relative; overflow: hidden;
+        }
+        .config_cta h2 { font-family: 'EB Garamond', serif; font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 24px; font-weight: 500; }
+        .config_cta p { font-size: 1.15rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+        .cta_btn {
+            background: var(--accent-black); color: #fff; padding: 18px 36px;
+            border-radius: 100px; border: none; font-size: 1.1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
+        }
+        .cta_btn:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1); opacity: 0.9; }
+
+        /* СЕТКА ПРОЕКТОВ (НАГРАДЫ И СЕРТИФИКАТЫ) */
+        .section_title { font-family: 'EB Garamond', serif; font-size: 3rem; text-align: center; margin-bottom: 24px; color: var(--text-main); }
+        
+        /* ЛЕГЕНДА ПРОЕКТОВ */
+        .projects_legend { display: flex; justify-content: center; gap: 32px; margin-bottom: 48px; padding: 0 40px; flex-wrap: wrap; }
+        .legend_item { display: flex; align-items: center; font-size: 0.95rem; color: var(--text-secondary); font-weight: 500; }
+        .legend_item .project_status_dot { width: 10px; height: 10px; margin-right: 10px; }
+        
+        .projects_grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px; padding: 0 40px 100px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .project_card {
+            background: #ffffff; border-radius: 40px; padding: 48px;
+            border: 1px solid var(--border-light); transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative; overflow: hidden; display: flex; flex-direction: column;
+            justify-content: space-between; min-height: 320px; cursor: pointer;
+        }
+        
+        /* Специальный серый стиль для Personal Projects */
+        .project_card.personal_project {
+            background-color: #eeeeee;
+        }
+
+        .project_card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 32px 64px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08); }
+        .project_card h3 { font-family: 'EB Garamond', serif; font-size: 2rem; font-weight: 600; margin-bottom: 16px; }
+        .project_card p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; margin-bottom: 16px; }
+        
+        .project_tag {
+            background: #f1f1f1; padding: 6px 14px; border-radius: 100px;
+            font-size: 13px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; display: inline-block; margin-bottom: 12px;
+        }
+        
+        /* Корректировка тега для серых карточек */
+        .personal_project .project_tag {
+            background: #e0e0e0;
+        }
+
+        .project_status_dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            display: inline-block; margin-right: 8px; vertical-align: middle;
+        }
+        .project_status_dot.personal { background: #888; } /* Серый цвет */
+        .project_status_dot.client { background: #000; } /* Черный цвет */
+
+        .project_card .nav_link { transition: all 0.4s; letter-spacing: 0.5px; display: inline-block; }
+        .project_card:hover .nav_link { transform: translateX(8px); letter-spacing: 1px; color: #000; }
+
+        /* DETAILS MODAL (ТЕКСТОВОЕ ОКНО) */
+        .details-overlay {
+            position: fixed; inset: 0; display: grid; place-items: center;
+            background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(14px);
+            z-index: 1500; opacity: 0; pointer-events: none; transition: opacity .4s;
+        }
+        .details-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+        .details-panel {
+            width: min(700px, 94vw); max-height: min(92vh, 1000px);
+            overflow: auto; background: #fff; border-radius: 48px;
+            box-shadow: 20px 40px 100px rgba(0, 0, 0, 0.12);
+            transform: translateY(40px) scale(.99); opacity: 0; transition: all .6s;
+        }
+        .details-overlay.is-open .details-panel { transform: translateY(0) scale(1); opacity: 1; }
+
+        .details-head {
+            position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+            padding: 32px 48px; background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(20px);
+        }
+        .details-title { font-family: 'EB Garamond', serif; font-size: 2.2rem; color: var(--text-main); }
+        .details-close { border: 1px solid rgba(0,0,0,0.05); background: transparent; border-radius: 100px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        .details-close:hover { transform: rotate(90deg) scale(1.1); background: rgba(0,0,0,0.02); }
+        .details-body { padding: 48px; }
+        .details-lead { font-size: 1.4rem; line-height: 1.6; color: var(--text-main); margin-bottom: 30px;}
+
+        /* СТИЛИ КНОПКИ СЕРТИФИКАТА ВНУТРИ ОКНА */
+        .view-cert-btn {
+            background: none; border: none; color: var(--accent-black);
+            font-family: 'TikTok Sans', sans-serif; font-size: 0.9rem;
+            text-transform: uppercase; font-weight: 700; letter-spacing: 2px;
+            padding: 15px 0; cursor: pointer; display: inline-flex;
+            align-items: center; gap: 10px; transition: var(--transition);
+            border-bottom: 2px solid transparent;
+        }
+        .view-cert-btn span { transition: var(--transition); }
+        .view-cert-btn:hover { letter-spacing: 3px; border-bottom: 2px solid var(--accent-black); }
+        .view-cert-btn:hover span { transform: translateX(5px); }
+
+        /* ПОЛНОЭКРАННЫЙ ПРОСМОТР КАРТИНКИ */
+        .cert-image-modal {
+            display: none; position: fixed; z-index: 9999;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center; align-items: center; cursor: zoom-out;
+        }
+        .cert-image-modal-content {
+            max-width: 85%; max-height: 85%; object-fit: contain;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); filter: grayscale(100%);
+            animation: zoomAndColor 0.8s forwards ease-out;
+        }
+        @keyframes zoomAndColor {
+            0% { transform: scale(0.9); opacity: 0; filter: grayscale(100%); }
+            50% { opacity: 1; filter: grayscale(100%); }
+            100% { transform: scale(1); filter: grayscale(0%); }
+        }
+        .cert-close {
+            position: absolute; top: 30px; right: 40px;
+            color: #fff; font-size: 40px; cursor: pointer; opacity: 0.5; transition: 0.3s;
+        }
+        .cert-close:hover { opacity: 1; }
+
+        /* ФУТЕР */
+        .contact_footer {
+            max-width: 1200px; margin: 0 auto 60px; padding: 0 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.05); padding-top: 60px;
+        }
+        .contact_links { display: flex; gap: 40px; }
+        .contact_link_item { text-decoration: none; display: flex; flex-direction: column; gap: 4px; }
+        .contact_link_item .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); opacity: 0.6; font-weight: 700; }
+        .contact_link_item .value { font-size: 1.2rem; color: var(--text-main); font-weight: 500; transition: opacity 0.3s; }
+        .contact_link_item:hover .value { opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .projects_grid { grid-template-columns: 1fr; padding: 0 20px 40px; }
+            .project_card { padding: 32px; min-height: 240px; border-radius: 32px; }
+            .hero { padding-top: 120px; padding-bottom: 32px; }
+            .config_cta { margin: 0 20px 80px; padding: 60px 24px; border-radius: 48px; }
+            .contact_footer { flex-direction: column; gap: 40px; text-align: center; }
+            .contact_links { flex-direction: column; gap: 24px; }
+        }
+
+        /* АНИМАЦИИ ДЛЯ КАРТОЧЕК */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav_fixed">
+    <div class="nav_container">
+        <a href="#" class="nav_link" style="font-weight: 500; font-family: 'EB Garamond', serif; font-size: 1.2rem; letter-spacing: 0.05em;">AD</a>
+        <div class="lang-switcher">
+            <a onclick="changeLanguage('en')" class="lang-link active" id="btn-en">EN</a>
+            <a onclick="changeLanguage('ru')" class="lang-link" id="btn-ru">RU</a>
+        </div>
+        <div class="nav_divider"></div>
+        <a href="#about" class="nav_link translatable fade-text" data-en="About" data-ru="Обо мне">About</a>
+        <a href="#work" class="nav_link translatable fade-text" data-en="Work" data-ru="Работа">Work</a>
+        <div class="nav_divider"></div>
+        <a href="#footer" class="nav_link nav_btn translatable fade-text" data-en="Contact Me" data-ru="Связаться">Contact Me</a>
+    </div>
+</div>
+
+<section class="hero">
+    <h1>Adelina Donskova</h1>
+    <p class="translatable fade-text" data-en="Future Harvard Student & Backend Developer. I'm building a strong portfolio and taking steps toward my ultimate goal." data-ru="Будущая студентка Гарварда и Backend разработчик. Я создаю сильное портфолио и делаю шаги к своей главной цели.">Future Harvard Student & Backend Developer. I'm building a strong portfolio and taking steps toward my ultimate goal.</p>
+</section>
+
+<section id="about">
+    <div class="about_facts">
+        <div class="fact_item">
+            <span class="fact_label translatable fade-text" data-en="Location" data-ru="Локация">Location</span>
+            <span class="fact_value translatable fade-text" data-en="Russia" data-ru="Россия">Russia</span>
+        </div>
+        <div class="fact_divider"></div>
+        <div class="fact_item">
+            <span class="fact_label translatable fade-text" data-en="Experience" data-ru="Опыт">Experience</span>
+            <span class="fact_value translatable fade-text" data-en="4 years" data-ru="4 года">4 years</span>
+        </div>
+        <div class="fact_divider"></div>
+        <div class="fact_item">
+            <span class="fact_label translatable fade-text" data-en="Age" data-ru="Возраст">Age</span>
+            <span class="fact_value translatable fade-text" data-en="15 y.o." data-ru="15 лет">15 y.o.</span>
+        </div>
+    </div>
+</section>
+
+<section id="personal-projects">
+    <h2 class="section_title translatable fade-text" data-en="About" data-ru="Обо мне">About</h2>
+    
+    <div class="projects_legend">
+        <div class="legend_item translatable fade-text" data-en="Personal Projects" data-ru="Личные проекты">
+            <div class="project_status_dot personal"></div> Personal Projects
+        </div>
+        <div class="legend_item translatable fade-text" data-en="Awards/Certificates" data-ru="Награды/Сертификаты">
+            <div class="project_status_dot client"></div> Awards/Certificates
+        </div>
+    </div>
+
+    <div class="projects_grid">
+        
+        <div class="project_card personal_project" data-target="project-website-1">
+            <div>
+                <div class="project_status_dot personal" title="Personal Project"></div>
+                <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
+                <h3 class="translatable fade-text" data-en="GAHP Project" data-ru="Проект GAHP">GAHP Project</h3>
+                <p class="translatable fade-text" data-en="The platform created by me from scratch for a personal volunteer project." data-ru="Платформа, созданная мной с нуля для личного волонтерского проекта.">The platform created by me from scratch for a personal volunteer project.</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details &rarr;</div>
+        </div>
+
+        <div class="project_card personal_project" data-target="project-website-2">
+            <div>
+                <div class="project_status_dot personal" title="Personal Project"></div>
+                <span class="project_tag translatable fade-text" data-en="Website / 2025" data-ru="Сайт / 2025">Website / 2025</span>
+                <h3 class="translatable fade-text" data-en="Ryleyev Website" data-ru="Сайт Рылеева">Ryleyev Website</h3>
+                <p class="translatable fade-text" data-en="Web platform custom-made in honor of the famous poet Kondraty Fedorovich Ryleyev" data-ru="Веб-платформа, созданная на заказ в честь известного поэта Кондратия Федоровича Рылеева">Web platform custom-made in honor of the famous poet Kondraty Fedorovich Ryleyev</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details &rarr;</div>
+        </div>
+
+        <div class="project_card" data-target="cert-youthcoin">
+            <div>
+                <div class="project_status_dot client" title="Certificate"></div>
+                <span class="project_tag translatable fade-text" data-en="Certificate / 2026" data-ru="Сертификат / 2026">Certificate / 2026</span>
+                <h3 class="translatable fade-text" data-en="YouthCoin" data-ru="YouthCoin">YouthCoin</h3>
+                <p class="translatable fade-text" data-en="Improving a portfolio" data-ru="Улучшение портфолио">Improving a portfolio</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details →</div>
+        </div>
+
+        <div class="project_card" data-target="cert-lingua">
+            <div>
+                <div class="project_status_dot client" title="Certificate"></div>
+                <span class="project_tag translatable fade-text" data-en="Certificate / 2025" data-ru="Сертификат / 2025">Certificate / 2025</span>
+                <h3 class="translatable fade-text" data-en="LinguaVenture" data-ru="LinguaVenture">LinguaVenture</h3>
+                <p class="translatable fade-text" data-en="English tutor" data-ru="Репетитор английского">English tutor</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details →</div>
+        </div>
+
+        <div class="project_card" data-target="cert-englow">
+            <div>
+                <div class="project_status_dot client" title="Certificate"></div>
+                <span class="project_tag translatable fade-text" data-en="Certificate / 2025" data-ru="Сертификат / 2025">Certificate / 2025</span>
+                <h3 class="translatable fade-text" data-en="Englow" data-ru="Englow">Englow</h3>
+                <p class="translatable fade-text" data-en="English tutor" data-ru="Репетитор английского">English tutor</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details →</div>
+        </div>
+
+        <div class="project_card" data-target="cert-upwave">
+            <div>
+                <div class="project_status_dot client" title="Certificate"></div>
+                <span class="project_tag translatable fade-text" data-en="Certificate / 2025" data-ru="Сертификат / 2025">Certificate / 2025</span>
+                <h3 class="translatable fade-text" data-en="Upwave" data-ru="Upwave">Upwave</h3>
+                <p class="translatable fade-text" data-en="English tutor" data-ru="Репетитор английского">English tutor</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details →</div>
+        </div>
+
+        <div class="project_card" data-target="cert-disciteen">
+            <div>
+                <div class="project_status_dot client" title="Certificate"></div>
+                <span class="project_tag translatable fade-text" data-en="Certificate / 2025" data-ru="Сертификат / 2025">Certificate / 2025</span>
+                <h3 class="translatable fade-text" data-en="DisciTeen" data-ru="DisciTeen">DisciTeen</h3>
+                <p class="translatable fade-text" data-en="Self-discipline" data-ru="Самодисциплина">Self-discipline</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details →</div>
+        </div>
+
+        <div class="project_card" data-target="award-kuban">
+            <div>
+                <div class="project_status_dot client" title="Award"></div>
+                <span class="project_tag translatable fade-text" data-en="Award / 2025" data-ru="Награда / 2025">Award / 2025</span>
+                <h3 class="translatable fade-text" data-en="Kuban Olimpiad" data-ru="Кубанская олимпиада">Kuban Olimpiad</h3>
+                <p class="translatable fade-text" data-en="English language excellence" data-ru="Отличные знания английского языка">English language excellence</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details →</div>
+        </div>
+
+        <div class="project_card" data-target="award-prod">
+            <div>
+                <div class="project_status_dot client" title="Award"></div>
+                <span class="project_tag translatable fade-text" data-en="Award / 2025" data-ru="Награда / 2025">Award / 2025</span>
+                <h3 class="translatable fade-text" data-en="PROD Olimpiad" data-ru="Олимпиада PROD">PROD Olimpiad</h3>
+                <p class="translatable fade-text" data-en="Programming competition" data-ru="Соревнование по программированию">Programming competition</p>
+            </div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details →</div>
+        </div>
+    </div>
+</section>
+
+<section id="work" class="config_cta">
+    <h2 class="translatable fade-text" data-en="Need a cool website?" data-ru="Нужен крутой сайт?">Need a cool website?</h2>
+    <p class="translatable fade-text" data-en="I help beginner projects and startups create stylish, modern websites for a small fee or PR. Let's discuss your idea and build something great together." data-ru="Я помогаю начинающим проектам и стартапам создавать стильные, современные сайты за небольшую плату или пиар. Давайте обсудим вашу идею и создадим что-то великое вместе.">I help beginner projects and startups create stylish, modern websites for a small fee or PR. Let's discuss your idea and build something great together.</p>
+    <a href="#footer" class="cta_btn translatable fade-text" data-en="Contact Me &darr;" data-ru="Связаться &darr;">Contact Me &darr;</a>
+</section>
+
+<section id="footer" class="contact_footer">
+    <div class="contact_links">
+        <a href="mailto:donskovaadelina@gmail.com" class="contact_link_item">
+            <span class="label">Email</span>
+            <span class="value">donskovaadelina@gmail.com</span>
+        </a>
+        <a href="https://github.com/donskovaadelina-oss" class="contact_link_item" target="_blank">
+            <span class="label">GitHub</span>
+            <span class="value">donskovaadelina-oss</span>
+        </a>
+        <a href="https://t.me/ijswanttobec2" class="contact_link_item">
+            <span class="label">Telegram</span>
+            <span class="value">@ijswanttobec2</span>
+        </a>
+    </div>
+    <div class="footer_note" style="font-size: 14px; color: var(--text-secondary); opacity: 0.6;">
+        © <span class="translatable fade-text" data-en="2026 Adelina Donskova. All rights reserved." data-ru="2026 Аделина Донскова. Все права защищены.">2026 Adelina Donskova. All rights reserved.</span>
+    </div>
+</section>
+
+
+<template id="project-website-1">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="GAHP Project" data-ru="Проект GAHP">GAHP Project</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="This platform was created by me for a volunteer non-profit project 'Global Alliance for Human Potential', which I also created to help teenagers get free education." data-ru="Эта платформа была создана мной для волонтерского некоммерческого проекта 'Global Alliance for Human Potential', который я также создала, чтобы помочь подросткам получить бесплатное образование.">This platform was created by me for a volunteer non-profit project 'Global Alliance for Human Potential', which I also created to help teenagers get free education.</p>
+        <button class="view-cert-btn" onclick="window.open('https://gahpproject.netlify.app/', '_blank')"><span class="translatable fade-text" data-en="Visit Website" data-ru="Перейти на сайт">Visit Website</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+<template id="project-website-2">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="Ryleyev Website" data-ru="Сайт Рылеева">Ryleyev Website</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="Custom-made in honor of the famous poet Kondraty Fedorovich Ryleyev. Inside is an audio recording of his poem, a biography of his life, and a crossword puzzle based on the information on the website." data-ru="Сделан на заказ в честь известного поэта Кондратия Федоровича Рылеева. Внутри есть аудиозапись его стихотворения, биография его жизни и кроссворд на основе информации на сайте.">Custom-made in honor of the famous poet Kondraty Fedorovich Ryleyev. Inside is an audio recording of his poem, a biography of his life, and a crossword puzzle based on the information on the website.</p>
+        <button class="view-cert-btn" onclick="window.open('https://ryleev-site.vercel.app/', '_blank')"><span class="translatable fade-text" data-en="Visit Website" data-ru="Перейти на сайт">Visit Website</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+<template id="cert-youthcoin">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="YouthCoin Certificate" data-ru="Сертификат YouthCoin">YouthCoin Certificate</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="Official certification for improving a portfolio. Received in 2026 as part of continuous professional and academic development." data-ru="Официальный сертификат за улучшение портфолио. Получен в 2026 году как часть непрерывного профессионального и академического развития.">Official certification for improving a portfolio. Received in 2026 as part of continuous professional and academic development.</p>
+        <button class="view-cert-btn" onclick="openFullImage('YouthCoincertificate.png')"><span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+<template id="cert-lingua">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="LinguaVenture Certificate" data-ru="Сертификат LinguaVenture">LinguaVenture Certificate</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="Certificate acknowledging successful work and dedication as an English Tutor in 2025." data-ru="Сертификат, подтверждающий успешную работу и преданность делу в качестве репетитора по английскому языку в 2025 году.">Certificate acknowledging successful work and dedication as an English Tutor in 2025.</p>
+        <button class="view-cert-btn" onclick="openFullImage('LinguaVentureCF.jpg')"><span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+<template id="cert-englow">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="Englow Certificate" data-ru="Сертификат Englow">Englow Certificate</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="Official recognition from Englow for contributions as an English Tutor." data-ru="Официальное признание от Englow за вклад в качестве репетитора по английскому языку.">Official recognition from Englow for contributions as an English Tutor.</p>
+        <button class="view-cert-btn" onclick="openFullImage('EnglowCF.jpg')"><span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+<template id="cert-upwave">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="Upwave Certificate" data-ru="Сертификат Upwave">Upwave Certificate</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="Certification from Upwave confirming tutoring experience and language proficiency." data-ru="Сертификат от Upwave, подтверждающий опыт репетиторства и знание языка.">Certification from Upwave confirming tutoring experience and language proficiency.</p>
+        <button class="view-cert-btn" onclick="openFullImage('UpwaveCF.jpg')"><span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+<template id="cert-disciteen">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="DisciTeen Certificate" data-ru="Сертификат DisciTeen">DisciTeen Certificate</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="A certificate representing achievements in self-discipline and time management." data-ru="Сертификат, отражающий достижения в области самодисциплины и тайм-менеджмента.">A certificate representing achievements in self-discipline and time management.</p>
+        <button class="view-cert-btn" onclick="openFullImage('DisciTeensertificate.png')"><span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+<template id="award-kuban">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="Kuban University Olimpiad" data-ru="Кубанская Университетская Олимпиада">Kuban University Olimpiad</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="Awarded for outstanding performance in the English Language category at the Kuban University Olimpiad (2025)." data-ru="Награждена за выдающиеся успехи в категории 'Английский язык' на Кубанской Университетской Олимпиаде (2025).">Awarded for outstanding performance in the English Language category at the Kuban University Olimpiad (2025).</p>
+        <button class="view-cert-btn" onclick="openFullImage('Kubanolimpiadcertificate.jpg')"><span class="translatable fade-text" data-en="View Document" data-ru="Посмотреть документ">View Document</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+<template id="award-prod">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="PROD Olimpiad" data-ru="Олимпиада PROD">PROD Olimpiad</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text" data-en="Official recognition for passing the second qualifying stage in the Programming category at the PROD Olimpiad." data-ru="Официальное признание за прохождение второго отборочного этапа в категории 'Программирование' на Олимпиаде PROD.">Official recognition for passing the second qualifying stage in the Programming category at the PROD Olimpiad.</p>
+        <button class="view-cert-btn" onclick="openFullImage('PRODcertificate.jpg')"><span class="translatable fade-text" data-en="View Document" data-ru="Посмотреть документ">View Document</span> <span>&rarr;</span></button>
+    </div>
+</template>
+
+
+<div class="details-overlay" id="details-overlay" aria-hidden="true">
+    <div class="details-panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<div id="certImageModal" class="cert-image-modal" onclick="closeFullImage()">
+    <span class="cert-close">&times;</span>
+    <img class="cert-image-modal-content" id="fullImg" onclick="event.stopPropagation()">
+</div>
+
+<script>
+    // --- ЛОГИКА СМЕНЫ ЯЗЫКА ---
+    let currentLang = 'en';
+
+    function changeLanguage(lang) {
+        if (currentLang === lang) return;
+        currentLang = lang;
+
+        // Обновляем активную кнопку
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+
+        // Находим все переводимые элементы (включая те, что внутри шаблонов)
+        const translatableElements = document.querySelectorAll('.translatable');
+        
+        // Для обновления элементов внутри <template> нужно искать внутри их content
+        const templates = document.querySelectorAll('template');
+        
+        // Плавная смена текста
+        translatableElements.forEach(el => {
+            el.style.opacity = 0;
+            setTimeout(() => {
+                // Если элемент - легенда проекта (содержит HTML)
+                if(el.classList.contains('legend_item') && el.querySelector('.project_status_dot')) {
+                    const dotClass = el.querySelector('.project_status_dot').className;
+                    el.innerHTML = `<div class="${dotClass}"></div> ${el.getAttribute(`data-${lang}`)}`;
+                } else {
+                    el.innerHTML = el.getAttribute(`data-${lang}`);
+                }
+                el.style.opacity = 1;
+            }, 300);
+        });
+
+        // Обновляем текст внутри шаблонов (чтобы при открытии модалки был правильный язык)
+        templates.forEach(template => {
+            const templateTranslatables = template.content.querySelectorAll('.translatable');
+            templateTranslatables.forEach(el => {
+                 el.innerHTML = el.getAttribute(`data-${lang}`);
+            });
+        });
+        
+        // Обновляем Title страницы
+        document.title = document.querySelector('title').getAttribute(`data-${lang}`);
+    }
+
+    // --- ЛОГИКА ТЕКСТОВЫХ ОКОН (Версия 2) ---
+    const overlay = document.getElementById('details-overlay');
+    const panel = overlay.querySelector('.details-panel');
+
+    function openDetails(templateId) {
+        const tpl = document.getElementById(templateId);
+        if (!tpl) return;
+        panel.innerHTML = '';
+        panel.appendChild(tpl.content.cloneNode(true));
+        
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        const closeBtn = panel.querySelector('.details-close');
+        if (closeBtn) closeBtn.addEventListener('click', closeDetails, { once: true });
+        
+        panel.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    function closeDetails() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        setTimeout(() => panel.innerHTML = '', 400);
+    }
+
+    // Слушатели для карточек
+    document.querySelectorAll('.project_card:not(.show-more-card):not(.hide-card)').forEach(card => {
+        card.addEventListener('click', () => {
+            const target = card.getAttribute('data-target');
+            if (target) openDetails(target);
+        });
+    });
+
+    overlay.addEventListener('click', closeDetails);
+
+    // --- ЛОГИКА ПРОСМОТРА КАРТИНОК (Версия 1) ---
+    function openFullImage(src) {
+        const imgModal = document.getElementById("certImageModal");
+        document.getElementById("fullImg").src = src;
+        imgModal.style.display = "flex";
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeFullImage() {
+        const imgModal = document.getElementById("certImageModal");
+        imgModal.style.display = "none";
+        if (!overlay.classList.contains('is-open')) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const imgModal = document.getElementById("certImageModal");
+            if (imgModal.style.display === "flex") {
+                closeFullImage();
+            } else {
+                closeDetails();
+            }
+        }
+    });
+
+    // --- ЛОГИКА "SEE MORE PROJECTS" (Из версии 2, настроено на 3 карточки) ---
+    document.addEventListener('DOMContentLoaded', function () {
+        const grid = document.querySelector('.projects_grid');
+        const projects = Array.from(document.querySelectorAll('.project_card:not(.show-more-card):not(.hide-card)'));
+        const itemsToShow = 3; // Показывать только первые 3
+
+        if (projects.length > itemsToShow) {
+            showCollapsedState();
+        }
+
+        function showCollapsedState() {
+            removeGeneratedCards();
+            const hiddenCount = projects.length - itemsToShow;
+            
+            projects.forEach((project, index) => {
+                if (index >= itemsToShow) {
+                    project.style.display = 'none';
+                    project.style.animation = ''; 
+                    project.style.opacity = ''; 
+                } else {
+                    project.style.display = 'flex';
+                    const delay = index * 0.1;
+                    project.style.animation = `fadeIn 0.5s ease ${delay}s forwards`;
+                    project.style.opacity = '0';
+                }
+            });
+
+            const card = createActionCard('show', hiddenCount);
+            card.addEventListener('click', showExpandedState);
+            grid.appendChild(card);
+        }
+
+        function showExpandedState() {
+            removeGeneratedCards();
+            projects.forEach((project, index) => {
+                if (project.style.display === 'none') {
+                    project.style.display = 'flex';
+                    const delay = (index - itemsToShow) * 0.1;
+                    project.style.animation = `fadeIn 0.5s ease ${delay}s forwards`;
+                    project.style.opacity = '0';
+                }
+            });
+
+            const card = createActionCard('hide');
+            card.addEventListener('click', () => {
+                showCollapsedState();
+                document.getElementById('personal-projects').scrollIntoView({ behavior: 'smooth' });
+            });
+            grid.appendChild(card);
+        }
+
+        function removeGeneratedCards() {
+            const existingFuncCards = grid.querySelectorAll('.show-more-card, .hide-card');
+            existingFuncCards.forEach(c => c.remove());
+        }
+
+        function createActionCard(type, count = 0) {
+            const card = document.createElement('div');
+            card.className = `project_card ${type === 'show' ? 'show-more-card' : 'hide-card'}`;
+
+            const isShow = type === 'show';
+            // Добавляем атрибуты для перевода кнопки "See more / Hide"
+            const textEn = isShow ? `See more projects` : 'Hide Projects';
+            const textRu = isShow ? `Показать еще` : 'Скрыть проекты';
+            const subtextEn = isShow ? 'Click to expand' : 'Click to collapse';
+            const subtextRu = isShow ? 'Нажмите, чтобы развернуть' : 'Нажмите, чтобы свернуть';
+            
+            const text = currentLang === 'en' ? textEn : textRu;
+            const subtext = currentLang === 'en' ? subtextEn : subtextRu;
+
+            const iconPath = isShow
+                ? 'M12 5V19M12 19L19 12M12 19L5 12' 
+                : 'M12 19V5M12 5L5 12M12 5L19 12';  
+
+            card.innerHTML = `
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; gap: 16px;">
+                    <span class="translatable fade-text" data-en="${textEn}" data-ru="${textRu}" style="font-family: 'EB Garamond', serif; font-size: 2rem; font-weight: 500;">${text}</span>
+                    <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="${iconPath}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="translatable fade-text" data-en="${subtextEn}" data-ru="${subtextRu}" style="font-size: 0.9rem; opacity: 0.7;">${subtext}</span>
+                </div>
+            `;
+
+            card.style.cssText = `
+                background: #1a1a1a; color: #fff; border: 1px solid rgba(0,0,0,0.1);
+                min-height: 320px; display: flex; flex-direction: column;
+                justify-content: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            `;
+
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-12px)';
+                card.style.boxShadow = '0 32px 64px rgba(0, 0, 0, 0.15)';
+                card.style.background = '#000';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+                card.style.background = '#1a1a1a';
+            });
+
+            return card;
+        }
+    });
+</script>
+
+</body>
+</html>
