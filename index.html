@@ -247,6 +247,41 @@
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        /* ========================================= */
+        /* МОБИЛЬНАЯ АДАПТАЦИЯ (Медиа-запросы)       */
+        /* ========================================= */
+        @media (max-width: 768px) {
+            /* Навигация: прячем текст, оставляем переключатель языков и кнопку Contact */
+            .nav_fixed { top: 12px; }
+            .nav_link:not(.nav_btn) { display: none; } 
+            .nav_divider { display: none; }
+            .nav_container { padding: 4px 6px; }
+            
+            /* Секция About: выстраиваем факты (Location, Experience) в столбик */
+            .about_facts { flex-direction: column; gap: 24px; }
+            .fact_divider { display: none; }
+            
+            /* Сетка проектов: делаем 1 колонку, чтобы карточки не сжимались */
+            .projects_grid { grid-template-columns: 1fr; padding: 0 16px 60px; }
+            .project_card { padding: 24px; min-height: auto; }
+            
+            /* CTA-блок (Need a cool website?): уменьшаем отступы */
+            .config_cta { margin: 0 16px 60px; padding: 40px 20px; border-radius: 32px; }
+            .config_cta h2 { font-size: 2rem; }
+            
+            /* Футер: выстраиваем контакты друг под другом */
+            .contact_footer { flex-direction: column; gap: 32px; text-align: left; padding: 32px 16px; }
+            .contact_links { flex-direction: column; gap: 20px; }
+            
+            /* Модальные окна (Details): адаптируем под ширину экрана смартфона */
+            .details-panel { width: 92vw; border-radius: 24px; }
+            .details-head { padding: 16px 20px; }
+            .details-body { padding: 20px; }
+            .details-title { font-size: 1.5rem; }
+            
+            /* Главный заголовок Hero */
+            .hero { padding: 120px 16px 40px; }
+        }
     </style>
 </head>
 <body>
