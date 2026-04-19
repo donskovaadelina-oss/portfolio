@@ -12,13 +12,94 @@
     <style>
         /* БАЗОВЫЕ СТИЛИ */
         :root {
+            /* Светлая тема */
             --bg-color: #f6f6f6;
             --text-main: #1a1a1a;
             --text-secondary: #6e6e73;
             --nav-bg: rgba(255, 255, 255, 0.72);
-            --accent-black: #000000;
+            --card-bg: #ffffff;
             --border-light: rgba(0, 0, 0, 0.08);
-            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            
+            /* Цвета для плашек и карточек */
+            --tag-bg: #ffffff;
+            --tag-text: #4a4a4a;
+            --personal-card-bg: #BFBFBF;
+            --link-color: #000000; 
+            
+            /* НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ ФИКСА */
+            --lang-active-bg: #ffffff;
+            --lang-active-text: #1a1a1a;
+            --modal-bg: #ffffff;
+            --modal-head-bg: rgba(255, 255, 255, 0.95);
+
+            /* НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ КНОПОК */
+            --accent-black: #1a1a1a;
+            --nav-btn-text: #ffffff;
+
+            --cta-bg: var(--card-bg); /* Будет белым, как карточки */
+            --cta-title: var(--text-main);
+            --cta-text: var(--text-secondary);
+            --cta-btn-bg: var(--accent-black);
+            --cta-btn-text: #ffffff;
+            --cta-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode {
+            /* Темная тема */
+            --bg-color: #121212;
+            --text-main: #ffffff;
+            --text-secondary: #a1a1a6;
+            --nav-bg: rgba(18, 18, 18, 0.8);
+            --card-bg: #1c1c1e; 
+            --border-light: rgba(255, 255, 255, 0.1);
+            
+            /* Адаптация плашек и карточек под темную тему */
+            --tag-bg: #333333; 
+            --tag-text: #e5e5e5; 
+            --personal-card-bg: #2c2c2e; 
+            --link-color: #ffffff; 
+
+            /* НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ ФИКСА */
+            --lang-active-bg: #333333;
+            --lang-active-text: #ffffff;
+            --modal-bg: #1c1c1e;
+            --modal-head-bg: rgba(28, 28, 30, 0.95);
+
+            /* НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ КНОПОК */
+            --accent-black: #ffffff;
+            --nav-btn-text: #1a1a1a;
+
+            --cta-bg: var(--card-bg); /* Станет #1c1c1e, как у карточек проектов */
+            --cta-title: var(--text-main);
+            --cta-text: var(--text-secondary);
+            --cta-btn-bg: #ffffff; /* Светлая кнопка для контраста в темной теме */
+            --cta-btn-text: #1a1a1a;
+            --cta-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Стили для кнопки переключателя */
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+        }
+
+        /* Скрываем одну из иконок в зависимости от темы */
+        body.dark-mode .moon-icon,
+        body:not(.dark-mode) .sun-icon {
+            display: none;
         }
 
         body {
@@ -60,7 +141,12 @@
             transition: all 0.2s; opacity: 0.7;
         }
 
-        .lang-link.active { background: #fff; color: var(--accent-black); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); opacity: 1; }
+        .lang-link.active { 
+            background: var(--lang-active-bg); 
+            color: var(--lang-active-text); 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); 
+            opacity: 1; 
+        }
 
         .nav_link {
             text-decoration: none; color: var(--text-main); font-weight: 600;
@@ -69,7 +155,7 @@
 
         .nav_link:hover { background: rgba(0, 0, 0, 0.04); }
         .nav_divider { width: 1px; height: 20px; background: var(--border-light); margin: 0 4px; }
-        .nav_btn { background: var(--accent-black); color: #fff !important; padding: 10px 20px; }
+        .nav_btn { background: var(--accent-black); color: var(--nav-btn-text) !important; padding: 10px 20px; }
 
         /* HERO СЕКЦИЯ */
         .hero { padding-top: 180px; padding-bottom: 40px; text-align: center; max-width: 900px; margin: 0 auto; }
@@ -94,15 +180,42 @@
 
         /* БЛОК CTA (NEED A COOL WEBSITE) */
         .config_cta {
-            max-width: 1200px; margin: 0 auto 100px; padding: 80px 40px;
-            background: #fff; border-radius: 64px; text-align: center;
-            border: 1px solid var(--border-light); box-shadow: 0 40px 100px rgba(0, 0, 0, 0.04);
-            position: relative; overflow: hidden;
+            max-width: 1200px; 
+            margin: 0 auto 100px; 
+            padding: 80px 40px;
+            background: var(--cta-bg);
+            border-radius: 64px; 
+            text-align: center;
+            border: 1px solid var(--border-light); 
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.04); /* Сделали тень мягче */
+            position: relative; 
+            overflow: hidden;
+            transition: all 0.5s ease; /* Для плавного перехода при смене темы */
         }
-        .config_cta h2 { font-family: 'EB Garamond', serif; font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 24px; font-weight: 500; }
-        .config_cta p { font-size: 1.15rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+
+        .config_cta h2 { 
+            font-family: 'EB Garamond', serif; 
+            font-size: clamp(2.5rem, 5vw, 3.5rem); 
+            margin-bottom: 24px; 
+            font-weight: 500;
+            color: var(--cta-title); /* Используем переменную */
+        }
+
+        .config_cta p { 
+            font-size: 1.15rem; 
+            color: var(--cta-text); /* Используем переменную */
+            max-width: 600px; 
+            margin: 0 auto 40px; 
+            line-height: 1.6; 
+        }
+
+        /* Настраиваем кнопку именно внутри этого блока */
+        .config_cta .cta_btn {
+            background: var(--cta-btn-bg);
+            color: var(--cta-btn-text) !important;
+        }
         .cta_btn {
-            background: var(--accent-black); color: #fff; padding: 18px 36px;
+            background: var(--accent-black); color: #F1FAEE; padding: 18px 36px;
             border-radius: 100px; border: none; font-size: 1.1rem; font-weight: 600;
             cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
         }
@@ -121,42 +234,72 @@
             gap: 24px; padding: 0 40px 100px; max-width: 1200px; margin: 0 auto;
         }
 
+        /* Основная карточка */
         .project_card {
-            background: #ffffff; border-radius: 40px; padding: 48px;
-            border: 1px solid var(--border-light); transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-            position: relative; overflow: hidden; display: flex; flex-direction: column;
-            justify-content: space-between; min-height: 320px; cursor: pointer;
+            background: var(--card-bg); /* Было #ffffff */
+            border-radius: 40px; 
+            padding: 48px;
+            border: 1px solid var(--border-light); 
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: space-between; 
+            min-height: 320px; 
+            cursor: pointer;
         }
-        
-        /* Специальный серый стиль для Personal Projects */
+
+        /* Первые 3 серые карточки */
         .project_card.personal_project {
-            background-color: #eeeeee;
+            background-color: var(--personal-card-bg); /* Было жестко прописано #BFBFBF */
         }
 
-        .project_card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 32px 64px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08); }
-        .project_card h3 { font-family: 'EB Garamond', serif; font-size: 2rem; font-weight: 600; margin-bottom: 16px; }
-        .project_card p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; margin-bottom: 16px; }
-        
+        /* Заголовки и тексты внутри карточек */
+        .project_card h3 { 
+            font-family: 'EB Garamond', serif; 
+            font-size: 2rem; 
+            font-weight: 600; 
+            margin-bottom: 16px;
+            color: var(--text-main); /* Принудительно задаем цвет текста */
+        }
+        .project_card p { 
+            color: var(--text-secondary); 
+            font-size: 1.05rem; 
+            line-height: 1.6; 
+            margin-bottom: 16px; 
+        }
+
+        /* Плашки (Website / 2025) */
         .project_tag {
-            background: #f1f1f1; padding: 6px 14px; border-radius: 100px;
-            font-size: 13px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.05em; display: inline-block; margin-bottom: 12px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 6px 14px; 
+            border-radius: 100px;
+            font-size: 13px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            letter-spacing: 0.05em; 
+            display: inline-block; 
+            margin-bottom: 12px;
         }
-        
-        /* Корректировка тега для серых карточек */
+        /* Убираем старое правило для плашек в серых карточках, теперь переменные справятся сами */
         .personal_project .project_tag {
-            background: #e0e0e0;
+            background: var(--tag-bg);
         }
 
-        .project_status_dot {
-            width: 8px; height: 8px; border-radius: 50%;
-            display: inline-block; margin-right: 8px; vertical-align: middle;
+        /* Кнопка View Details */
+        .project_card .nav_link { 
+            transition: all 0.4s; 
+            letter-spacing: 0.5px; 
+            display: inline-block; 
+            color: var(--link-color) !important; /* !important перебьет inline-стили в HTML */
         }
-        .project_status_dot.personal { background: #888; } /* Серый цвет */
-        .project_status_dot.client { background: #000; } /* Черный цвет */
-
-        .project_card .nav_link { transition: all 0.4s; letter-spacing: 0.5px; display: inline-block; }
-        .project_card:hover .nav_link { transform: translateX(8px); letter-spacing: 1px; color: #000; }
+        .project_card:hover .nav_link { 
+            transform: translateX(8px); 
+            letter-spacing: 1px; 
+            color: var(--link-color) !important; 
+        }
 
         /* DETAILS MODAL (ТЕКСТОВОЕ ОКНО) */
         .details-overlay {
@@ -166,17 +309,27 @@
         }
         .details-overlay.is-open { opacity: 1; pointer-events: auto; }
 
+
+        /* НОВОЕ ПРАВИЛО: Делает панель видимой при открытии */
+        .details-overlay.is-open .details-panel {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
         .details-panel {
             width: min(700px, 94vw); max-height: min(92vh, 1000px);
-            overflow: auto; background: #fff; border-radius: 48px;
+            overflow: auto; 
+            background: var(--modal-bg); /* Использовали переменную */
+            border-radius: 48px;
             box-shadow: 20px 40px 100px rgba(0, 0, 0, 0.12);
             transform: translateY(40px) scale(.99); opacity: 0; transition: all .6s;
         }
-        .details-overlay.is-open .details-panel { transform: translateY(0) scale(1); opacity: 1; }
 
         .details-head {
             position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
-            padding: 32px 48px; background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            padding: 32px 48px; 
+            background: var(--modal-head-bg); /* Использовали переменную */
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
             backdrop-filter: blur(20px);
         }
         .details-title { font-family: 'EB Garamond', serif; font-size: 2.2rem; color: var(--text-main); }
@@ -288,14 +441,29 @@
 
 <div class="nav_fixed">
     <div class="nav_container">
-        <a href="#" class="nav_link" style="font-weight: 500; font-family: 'EB Garamond', serif; font-size: 1.2rem; letter-spacing: 0.05em;">AD</a>
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+    </button>
+    <div class="nav_divider"></div>
         <div class="lang-switcher">
             <a onclick="changeLanguage('en')" class="lang-link active" id="btn-en">EN</a>
             <a onclick="changeLanguage('ru')" class="lang-link" id="btn-ru">RU</a>
         </div>
         <div class="nav_divider"></div>
         <a href="#about" class="nav_link translatable fade-text" data-en="About" data-ru="Обо мне">About</a>
-        <a href="#work" class="nav_link translatable fade-text" data-en="Work" data-ru="Работа">Work</a>
         <div class="nav_divider"></div>
         <a href="#footer" class="nav_link nav_btn translatable fade-text" data-en="Contact Me" data-ru="Связаться">Contact Me</a>
     </div>
@@ -319,23 +487,14 @@
         </div>
         <div class="fact_divider"></div>
         <div class="fact_item">
-            <span class="fact_label translatable fade-text" data-en="Age" data-ru="Возраст">Age</span>
-            <span class="fact_value translatable fade-text" data-en="15 y.o." data-ru="15 лет">15 y.o.</span>
+            <span class="fact_label translatable fade-text" data-en="Time zone" data-ru="Часовой пояс">Time zone</span>
+            <span class="fact_value translatable fade-text" data-en="GMT+3" data-ru="GMT+3">GMT+3</span>
         </div>
     </div>
 </section>
 
 <section id="personal-projects">
     <h2 class="section_title translatable fade-text" data-en="About" data-ru="Обо мне">About</h2>
-    
-    <div class="projects_legend">
-        <div class="legend_item translatable fade-text" data-en="Personal Projects" data-ru="Личные проекты">
-            <div class="project_status_dot personal"></div> Personal Projects
-        </div>
-        <div class="legend_item translatable fade-text" data-en="Awards/Certificates" data-ru="Награды/Сертификаты">
-            <div class="project_status_dot client"></div> Awards/Certificates
-        </div>
-    </div>
 
     <div class="projects_grid">
         
@@ -366,7 +525,7 @@
                 <h3 class="translatable fade-text" data-en="YRA Webinar" data-ru="YRA Вебинар">YRA Webinar</h3>
                 <p class="translatable fade-text" data-en="A webinar I hosted on a popular Telegram channel" data-ru="Вебинар, проведенный мной в популярном Telegram канале ">A webinar I hosted on a popular Telegram channel</p>
             </div>
-            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000; font-size: 14px;" data-en="Details &rarr;" data-ru="Подробнее &rarr;">View Details &rarr;</div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000; font-size: 14px;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details &rarr;</div>
         </div>
 
         <div class="project_card" data-target="cert-youthcoin">
@@ -446,7 +605,7 @@
                 <h3 class="translatable fade-text" data-en="International Youth Math Challenge" data-ru="Международный молодежный математический конкурс">International Youth Math Challenge</h3>
                 <p class="translatable fade-text" data-en="International Mathematics Olympiad for School and University Students" data-ru="Международная олимпиада по математике для школьников и студентов">International Mathematics Olympiad for School and University Students</p>
             </div>
-            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000; font-size: 14px;" data-en="Details &rarr;" data-ru="Подробнее &rarr;">View Details &rarr;</div>
+            <div class="nav_link translatable fade-text" style="padding-left:0; color: #000; font-size: 14px;" data-en="View Details &rarr;" data-ru="Подробнее &rarr;">View Details &rarr;</div>
         </div>
     </div>
 </section>
@@ -776,52 +935,73 @@
 
         function createActionCard(type, count = 0) {
             const card = document.createElement('div');
-            card.className = `project_card ${type === 'show' ? 'show-more-card' : 'hide-card'}`;
+            // Оставляем нужные классы для работы логики
+            card.className = `${type === 'show' ? 'show-more-card' : 'hide-card'}`;
 
             const isShow = type === 'show';
-            // Добавляем атрибуты для перевода кнопки "See more / Hide"
-            const textEn = isShow ? `See more projects` : 'Hide Projects';
-            const textRu = isShow ? `Показать еще` : 'Скрыть проекты';
-            const subtextEn = isShow ? 'Click to expand' : 'Click to collapse';
-            const subtextRu = isShow ? 'Нажмите, чтобы развернуть' : 'Нажмите, чтобы свернуть';
+            const textEn = isShow ? `Show all projects` : 'Show less';
+            const textRu = isShow ? `Показать все проекты` : 'Скрыть';
             
             const text = currentLang === 'en' ? textEn : textRu;
-            const subtext = currentLang === 'en' ? subtextEn : subtextRu;
 
-            const iconPath = isShow
-                ? 'M12 5V19M12 19L19 12M12 19L5 12' 
-                : 'M12 19V5M12 5L5 12M12 5L19 12';  
-
+            // Минималистичная верстка: текст + небольшая стрелка
             card.innerHTML = `
-                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; gap: 16px;">
-                    <span class="translatable fade-text" data-en="${textEn}" data-ru="${textRu}" style="font-family: 'EB Garamond', serif; font-size: 2rem; font-weight: 500;">${text}</span>
-                    <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="${iconPath}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <span class="translatable fade-text" data-en="${subtextEn}" data-ru="${subtextRu}" style="font-size: 0.9rem; opacity: 0.7;">${subtext}</span>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span class="translatable fade-text" data-en="${textEn}" data-ru="${textRu}" 
+                          style="font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">
+                        ${text}
+                    </span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+                         style="transition: transform 0.3s ease; transform: ${isShow ? 'rotate(0deg)' : 'rotate(180deg)'}">
+                        <path d="M19 9l-7 7-7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </div>
             `;
 
+            // Стили полоски
             card.style.cssText = `
-                background: #1a1a1a; color: #fff; border: 1px solid rgba(0,0,0,0.1);
-                min-height: 320px; display: flex; flex-direction: column;
-                justify-content: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+                grid-column: 1 / -1; /* Растягиваем на всю ширину сетки */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 24px 0;
+                margin-top: 20px;
+                cursor: pointer;
+                border-top: 1px solid var(--border-light);
+                border-bottom: 1px solid var(--border-light);
+                color: var(--text-main);
+                transition: all 0.3s ease;
+                background: transparent;
             `;
 
+            // Эффект при наведении
             card.addEventListener('mouseenter', () => {
-                card.style.transform = 'translateY(-12px)';
-                card.style.boxShadow = '0 32px 64px rgba(0, 0, 0, 0.15)';
-                card.style.background = '#000';
+                card.style.background = 'rgba(0,0,0,0.02)';
+                card.querySelector('svg').style.transform = isShow ? 'translateY(3px)' : 'translateY(-3px) rotate(180deg)';
             });
             card.addEventListener('mouseleave', () => {
-                card.style.transform = 'translateY(0)';
-                card.style.boxShadow = 'none';
-                card.style.background = '#1a1a1a';
+                card.style.background = 'transparent';
+                card.querySelector('svg').style.transform = isShow ? 'rotate(0deg)' : 'rotate(180deg)';
             });
 
             return card;
+        }
+    });
+
+    function toggleTheme() {
+    const body = document.body;
+    body.classList.toggle('dark-mode');
+    
+        // Сохраняем выбор пользователя
+        const isDark = body.classList.contains('dark-mode');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    // Проверяем сохраненную тему при загрузке страницы
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
         }
     });
 </script>
