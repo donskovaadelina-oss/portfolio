@@ -743,6 +743,21 @@
             </div>
         </div>
 
+        <div class="project_card personal_project reveal" data-target="project-website-3">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
+                <h3 class="translatable fade-text" data-en="YRA Website Project" data-ru="YRA Веб-проект">YRA Website</h3>
+                <p class="translatable fade-text"
+                   data-en="The site was written entirely by me for a start-up project in the field of education"
+                   data-ru="Сайт был полностью написан мной для стартап-проекта в области образования">
+                    The site was written entirely by me for a start-up project in the field of education
+                </p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
         <div class="project_card personal_project reveal" data-target="webinar">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2026" data-ru="Сертификат / 2026">Certificate / 2026</span>
@@ -829,6 +844,17 @@
                 <span class="project_tag translatable fade-text" data-en="Award / 2025" data-ru="Награда / 2025">Award / 2025</span>
                 <h3 class="translatable fade-text" data-en="PROD Olimpiad" data-ru="Олимпиада PROD">PROD Olimpiad</h3>
                 <p class="translatable fade-text" data-en="Programming competition" data-ru="Соревнование по программированию">Programming competition</p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
+        <div class="project_card reveal" data-target="cert-new">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Certificate / 2026" data-ru="Сертификат / 2026">Certificate / 2026</span>
+                <h3 class="translatable fade-text" data-en="New Certificate" data-ru="Titan">Titan</h3>
+                <p class="translatable fade-text" data-en="Description of the certificate" data-ru="Репетитор английского">English tutor</p>
             </div>
             <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
                 View Details <span class="arrow">→</span>
@@ -924,6 +950,23 @@
     </div>
 </template>
 
+<template id="project-website-3">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="YRA Website" data-ru="Сайт YRA">YRA website</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="The website was created for a startup I support to help them with their online presence. We've done a lot of mutual help"
+           data-ru="Сайт был сделан начинающему проекту, который я поддерживаю, чтобы помочь ему с онлайн-присутствием. Мы сделали много взаимопомощи друг-другу">
+            The website was created for a startup I support to help them with their online presence. We've done a lot of mutual help
+        </p>
+        <button class="view-cert-btn" onclick="window.open('https://donskovaadelina-oss.github.io/yrawebsite/', '_blank')">
+            <span class="translatable fade-text" data-en="Visit Website" data-ru="Перейти на сайт">Visit Website</span> <span>→</span>
+        </button>
+    </div>
+</template>
+
 <template id="webinar">
     <div class="details-head">
         <div class="details-title">YRA Webinar</div>
@@ -953,6 +996,23 @@
             In this Olympiad, I passed two out of the three stages, but was unable to advance further due to payment issues in my country.
         </p>
         <button class="view-cert-btn" onclick="openFullImage('Certificate_QR_2025_100C5BAB1660_581ae009d5d4fc998bea221fb8920b88.jpg')">
+            <span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>→</span>
+        </button>
+    </div>
+</template>
+
+<template id="cert-new">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="Titan certificate" data-ru="Titan сертификат">Titan certificate</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="Certification from Titan confirming tutoring experience and language proficiency."
+           data-ru="Сертификат от проекта Titan, подтверждающий опыт репетиторства и знание языка.">
+            Certification from Titan confirming tutoring experience and language proficiency.
+        </p>
+        <button class="view-cert-btn" onclick="openFullImage('Certificate for vol.001_page-0001.jpg')">
             <span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>→</span>
         </button>
     </div>
