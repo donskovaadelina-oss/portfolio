@@ -488,12 +488,14 @@
 
         .details-panel {
             width: min(680px, 94vw); max-height: min(90vh, 900px);
-            overflow: auto; background: var(--modal-bg);
+            overflow-x: hidden; overflow-y: auto;
+            background: var(--modal-bg);
             border: 1px solid var(--border);
             border-radius: 28px;
             box-shadow: 0 30px 80px rgba(0,0,0,0.5);
             transform: translateY(30px) scale(0.99);
-            opacity: 0; transition: all 0.5s cubic-bezier(0.22,1,0.36,1);
+            opacity: 0; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1),
+                                    opacity  0.45s cubic-bezier(0.22,1,0.36,1);
         }
 
         .details-overlay.is-open .details-panel {
@@ -605,6 +607,56 @@
         .show-strip:hover { color: var(--accent); border-color: var(--border-accent); }
         .show-strip svg { transition: transform 0.3s ease; }
 
+
+        /* ── CATEGORY TABS ── */
+        .cat-tabs-wrap {
+            display: flex; justify-content: center;
+            padding: 0 20px; margin-bottom: 40px;
+        }
+
+        .cat-tabs {
+            display: inline-flex; gap: 8px; flex-wrap: wrap;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 100px; padding: 6px;
+        }
+
+        .cat-tab {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 20px; border-radius: 100px;
+            border: none; cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px; font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .cat-tab:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+
+        .cat-tab.active {
+            background: var(--accent);
+            color: #0a0a0f;
+            box-shadow: 0 0 16px var(--accent-glow-strong);
+        }
+
+        .cat-count {
+            font-size: 11px; font-weight: 700;
+            background: rgba(255,255,255,0.15);
+            color: inherit; border-radius: 100px;
+            padding: 2px 7px; min-width: 22px; text-align: center;
+        }
+
+        .cat-tab.active .cat-count {
+            background: rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 600px) {
+            .cat-tabs { border-radius: 20px; padding: 4px; }
+            .cat-tab { padding: 8px 14px; font-size: 12px; }
+        }
+
         /* ── SCROLL REVEAL ── */
         .reveal {
             opacity: 0; transform: translateY(30px);
@@ -613,21 +665,153 @@
 
         .reveal.visible { opacity: 1; transform: translateY(0); }
 
-        /* ── RESPONSIVE ── */
+        /* ══════════════════════════════════════
+           MOBILE  (≤ 768px)
+        ══════════════════════════════════════ */
         @media (max-width: 768px) {
-            .nav_link:not(.nav_btn) { display: none; }
-            .nav_divider { display: none; }
-            .hero { padding: 130px 20px 60px; }
-            .stats-bar { flex-direction: column; margin: 0 20px 60px; }
-            .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+
+            /* ── NAV ─────────────────────────────── */
+            /* Keep: theme toggle | lang switcher | Contact Me */
+            .nav_link:not(.nav_btn) { display: none; }   /* hides About + Donate */
+            .nav_divider             { display: none; }   /* hides ALL dividers   */
+            .nav_container { padding: 5px 8px; gap: 6px; }
+
+            /* ── HERO ────────────────────────────── */
+            .hero { padding: 110px 16px 48px; }
+            .hero h1 { font-size: clamp(2.4rem, 11vw, 3.5rem); }
+            .hero p  { font-size: 1rem; }
+            .hero-badge { font-size: 10px; padding: 5px 12px; text-align: center; }
+            .hero-actions { flex-direction: column; align-items: center; gap: 12px; }
+            .btn-primary,
+            .btn-ghost {
+                width: 100%; max-width: 300px;
+                text-align: center; justify-content: center;
+            }
+
+            /* ── STATS ───────────────────────────── */
+            .stats-bar {
+                flex-direction: column;
+                margin: 0 16px 60px;
+                border-radius: 16px;
+            }
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 20px 16px;
+            }
             .stat-item:last-child { border-bottom: none; }
-            .projects_grid { grid-template-columns: 1fr; padding: 0 20px 60px; }
-            .config_cta { padding: 0 20px; }
-            .cta-inner { padding: 48px 28px; border-radius: 20px; }
-            .contact_footer { padding: 32px 20px 0; }
+
+            /* ── SECTION HEADER ──────────────────── */
+            .section-header { margin-bottom: 24px; }
+
+            /* ── CATEGORY TABS ───────────────────── */
+            .cat-tabs-wrap { padding: 0 16px; }
+            .cat-tabs {
+                width: 100%;
+                justify-content: center;
+                border-radius: 16px;
+                gap: 3px; padding: 4px;
+            }
+            .cat-tab {
+                flex: 1; justify-content: center;
+                padding: 9px 4px; font-size: 11px; gap: 3px;
+            }
+            .cat-count { display: none; }
+
+            /* ── PROJECTS GRID ───────────────────── */
+            .projects_grid {
+                grid-template-columns: 1fr;
+                padding: 0 16px 60px; gap: 14px;
+            }
+            .project_card { padding: 22px; min-height: auto; border-radius: 16px; }
+            .project_card h3 { font-size: 1.15rem; }
+
+            /* ── CTA ─────────────────────────────── */
+            .config_cta { padding: 0 16px; }
+            .cta-inner  { padding: 40px 22px; border-radius: 20px; }
+            .cta-inner h2 { font-size: 1.8rem; }
+
+            /* ── FOOTER ──────────────────────────── */
+            .contact_footer {
+                padding: 32px 16px 0;
+                flex-direction: column; align-items: flex-start; gap: 28px;
+            }
             .contact_links { flex-direction: column; gap: 20px; }
-            .details-head { padding: 20px 24px; }
-            .details-body { padding: 24px; }
+
+            /* ── MODAL → BOTTOM SHEET ────────────── */
+            /*
+             * On mobile the overlay becomes a bottom-sheet instead of
+             * a centered dialog. The panel slides up from the bottom,
+             * sits flush to the screen edges and has rounded top corners.
+             */
+            .details-overlay {
+                /* align panel to bottom of screen */
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                align-items: stretch;
+                padding: 0;
+            }
+
+            .details-panel {
+                /* full width, no side margins */
+                width: 100% !important;
+                max-width: 100% !important;
+                max-height: 82vh;
+                border-radius: 24px 24px 0 0;
+                /* animate up from bottom instead of scaling */
+                transform: translateY(100%);
+                opacity: 1;              /* keep opacity, move with Y */
+            }
+
+            .details-overlay.is-open .details-panel {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            /* drag-handle hint at the top of the sheet */
+            .details-panel::before {
+                content: '';
+                display: block;
+                width: 40px; height: 4px;
+                background: var(--border);
+                border-radius: 2px;
+                margin: 12px auto 0;
+            }
+
+            /* header: compact, close button never gets clipped */
+            .details-head {
+                position: sticky; top: 0; z-index: 2;
+                display: flex; align-items: center;
+                justify-content: space-between;
+                padding: 14px 20px 14px 20px;
+                gap: 12px;
+            }
+
+            .details-title {
+                font-size: 1.15rem;
+                /* prevent title from pushing close button off screen */
+                flex: 1; min-width: 0;
+                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            }
+
+            /* make close button smaller but always visible */
+            .details-close {
+                flex-shrink: 0;
+                width: 36px; height: 36px; font-size: 0.85rem;
+            }
+
+            .details-body { padding: 20px 20px 32px; }
+
+            .details-lead { font-size: 1rem; line-height: 1.7; margin-bottom: 24px; }
+        }
+
+        /* ── 400px: show only numbers in cat tabs ── */
+        @media (max-width: 400px) {
+            .cat-tab > span:not(.cat-count) { display: none; }
+            .cat-count { display: inline !important; font-size: 13px; }
+            .cat-tab.active > span:not(.cat-count) { display: inline; }
+            .cat-tab.active .cat-count { display: none !important; }
         }
     </style>
 </head>
@@ -711,9 +895,31 @@
         <h2 class="section-title translatable fade-text" data-en="About" data-ru="Обо мне">About</h2>
     </div>
 
-    <div class="projects_grid">
 
-        <div class="project_card personal_project reveal" data-target="project-website-1">
+    <div class="cat-tabs-wrap reveal">
+        <div class="cat-tabs" id="cat-tabs">
+            <button class="cat-tab active" data-cat="all">
+                <span class="translatable" data-en="All" data-ru="Все">All</span>
+                <span class="cat-count" id="count-all">15</span>
+            </button>
+            <button class="cat-tab" data-cat="project">
+                <span class="translatable" data-en="Projects" data-ru="Проекты">Projects</span>
+                <span class="cat-count" id="count-project">4</span>
+            </button>
+            <button class="cat-tab" data-cat="volunteering">
+                <span class="translatable" data-en="Volunteering" data-ru="Волонтерство">Volunteering</span>
+                <span class="cat-count" id="count-volunteering">8</span>
+            </button>
+            <button class="cat-tab" data-cat="award">
+                <span class="translatable" data-en="Awards" data-ru="Награды">Awards</span>
+                <span class="cat-count" id="count-award">3</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="projects_grid" id="projects_grid">
+
+        <div class="project_card personal_project reveal" data-target="project-website-1" data-category="project">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
                 <h3 class="translatable fade-text" data-en="GAHP Project" data-ru="Проект GAHP">GAHP Project</h3>
@@ -728,7 +934,22 @@
             </div>
         </div>
 
-        <div class="project_card personal_project reveal" data-target="project-website-2">
+        <div class="project_card personal_project reveal" data-target="caass-website" data-category="project">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
+                <h3 class="translatable fade-text" data-en="CAASS Website" data-ru="Сайт CAASS">CAASS Website</h3>
+                <p class="translatable fade-text"
+                data-en="Website for CAASS — an organization accredited by UNESCO"
+                data-ru="Сайт для CAASS — организации, аккредитованной ЮНЕСКО">
+                    Website for CAASS — an organization accredited by UNESCO
+                </p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
+        <div class="project_card personal_project reveal" data-target="project-website-2" data-category="project">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Website / 2025" data-ru="Сайт / 2025">Website / 2025</span>
                 <h3 class="translatable fade-text" data-en="Ryleyev Website" data-ru="Сайт Рылеева">Ryleyev Website</h3>
@@ -743,10 +964,10 @@
             </div>
         </div>
 
-        <div class="project_card personal_project reveal" data-target="project-website-3">
+        <div class="project_card personal_project reveal" data-target="project-website-3" data-category="project">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
-                <h3 class="translatable fade-text" data-en="YRA Website Project" data-ru="YRA Веб-проект">YRA Website</h3>
+                <h3 class="translatable fade-text" data-en="YRA Website" data-ru="YRA Веб-проект">YRA Website</h3>
                 <p class="translatable fade-text"
                    data-en="The site was written entirely by me for a start-up project in the field of education"
                    data-ru="Сайт был полностью написан мной для стартап-проекта в области образования">
@@ -758,7 +979,9 @@
             </div>
         </div>
 
-        <div class="project_card personal_project reveal" data-target="webinar">
+
+
+        <div class="project_card reveal" data-target="webinar" data-category="volunteering">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2026" data-ru="Сертификат / 2026">Certificate / 2026</span>
                 <h3 class="translatable fade-text" data-en="YRA Webinar" data-ru="YRA Вебинар">YRA Webinar</h3>
@@ -773,7 +996,7 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="cert-youthcoin">
+        <div class="project_card reveal" data-target="cert-youthcoin" data-category="volunteering">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2026" data-ru="Сертификат / 2026">Certificate / 2026</span>
                 <h3 class="translatable fade-text" data-en="YouthCoin" data-ru="YouthCoin">YouthCoin</h3>
@@ -784,7 +1007,7 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="cert-lingua">
+        <div class="project_card reveal" data-target="cert-lingua" data-category="volunteering">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2025" data-ru="Сертификат / 2025">Certificate / 2025</span>
                 <h3 class="translatable fade-text" data-en="LinguaVenture" data-ru="LinguaVenture">LinguaVenture</h3>
@@ -795,7 +1018,7 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="cert-englow">
+        <div class="project_card reveal" data-target="cert-englow" data-category="volunteering">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2025" data-ru="Сертификат / 2025">Certificate / 2025</span>
                 <h3 class="translatable fade-text" data-en="Englow" data-ru="Englow">Englow</h3>
@@ -806,7 +1029,7 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="cert-upwave">
+        <div class="project_card reveal" data-target="cert-upwave" data-category="volunteering">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2025" data-ru="Сертификат / 2025">Certificate / 2025</span>
                 <h3 class="translatable fade-text" data-en="Upwave" data-ru="Upwave">Upwave</h3>
@@ -817,7 +1040,7 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="cert-disciteen">
+        <div class="project_card reveal" data-target="cert-disciteen" data-category="volunteering">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2025" data-ru="Сертификат / 2025">Certificate / 2025</span>
                 <h3 class="translatable fade-text" data-en="DisciTeen" data-ru="DisciTeen">DisciTeen</h3>
@@ -828,7 +1051,23 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="award-kuban">
+
+        <div class="project_card reveal" data-target="cert-edulaunch" data-category="volunteering">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Certificate / 2025–2026" data-ru="Сертификат / 2025–2026">Certificate / 2025–2026</span>
+                <h3 class="translatable fade-text" data-en="EduLaunch School" data-ru="Школа EduLaunch">EduLaunch School</h3>
+                <p class="translatable fade-text"
+                   data-en="English teaching volunteer at EduLaunch school — 100+ hours of lessons delivered"
+                   data-ru="Волонтер-преподаватель английского языка в школе EduLaunch — 100+ часов проведенных уроков">
+                    English teaching volunteer at EduLaunch school — 100+ hours of lessons delivered
+                </p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
+        <div class="project_card reveal" data-target="award-kuban" data-category="award">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Award / 2025" data-ru="Награда / 2025">Award / 2025</span>
                 <h3 class="translatable fade-text" data-en="Kuban Olimpiad" data-ru="Кубанская олимпиада">Kuban Olimpiad</h3>
@@ -839,7 +1078,7 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="award-prod">
+        <div class="project_card reveal" data-target="award-prod" data-category="award">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Award / 2025" data-ru="Награда / 2025">Award / 2025</span>
                 <h3 class="translatable fade-text" data-en="PROD Olimpiad" data-ru="Олимпиада PROD">PROD Olimpiad</h3>
@@ -850,7 +1089,7 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="cert-new">
+        <div class="project_card reveal" data-target="cert-new" data-category="volunteering">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2026" data-ru="Сертификат / 2026">Certificate / 2026</span>
                 <h3 class="translatable fade-text" data-en="New Certificate" data-ru="Titan">Titan</h3>
@@ -861,7 +1100,7 @@
             </div>
         </div>
 
-        <div class="project_card reveal" data-target="matholimp">
+        <div class="project_card reveal" data-target="matholimp" data-category="award">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Award / 2026" data-ru="Награда / 2026">Award / 2026</span>
                 <h3 class="translatable fade-text" data-en="International Youth Math Challenge" data-ru="Международный молодежный математический конкурс">International Youth Math Challenge</h3>
@@ -957,11 +1196,28 @@
     </div>
     <div class="details-body">
         <p class="details-lead translatable fade-text"
-           data-en="The website was created for a startup I support to help them with their online presence. We've done a lot of mutual help"
+           data-en="The website was created for a startup I support to help them with their online presence. We've done a lot of mutual help."
            data-ru="Сайт был сделан начинающему проекту, который я поддерживаю, чтобы помочь ему с онлайн-присутствием. Мы сделали много взаимопомощи друг-другу">
             The website was created for a startup I support to help them with their online presence. We've done a lot of mutual help
         </p>
         <button class="view-cert-btn" onclick="window.open('https://donskovaadelina-oss.github.io/yrawebsite/', '_blank')">
+            <span class="translatable fade-text" data-en="Visit Website" data-ru="Перейти на сайт">Visit Website</span> <span>→</span>
+        </button>
+    </div>
+</template>
+
+<template id="caass-website">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="CAASS Website" data-ru="Сайт CAASS">CAASS Website</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="A website developed for CAASS, an organization officially accredited by UNESCO. The project involved building a full web presence for an internationally recognized body."
+           data-ru="Сайт, разработанный для CAASS — организации, официально аккредитованной ЮНЕСКО. Проект включал создание полноценного веб-присутствия для международно признанной организации.">
+            A website developed for CAASS, an organization officially accredited by UNESCO. The project involved building a full web presence for an internationally recognized body.
+        </p>
+        <button class="view-cert-btn" onclick="window.open('http://donskovaadelina-oss.github.io/caass/index.html', '_blank')">
             <span class="translatable fade-text" data-en="Visit Website" data-ru="Перейти на сайт">Visit Website</span> <span>→</span>
         </button>
     </div>
@@ -1137,6 +1393,21 @@
     </div>
 </template>
 
+
+<template id="cert-edulaunch">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="EduLaunch School" data-ru="Школа EduLaunch">EduLaunch School</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="Volunteered as an English teacher at EduLaunch school, conducting lessons for students across different levels. Over the course of this experience, I delivered 100+ hours of teaching, helping students improve their language skills and confidence."
+           data-ru="Работала волонтером-преподавателем английского языка в школе EduLaunch, проводя уроки для учеников разного уровня. За это время я провела 100+ часов занятий, помогая ученикам улучшить языковые навыки и уверенность в себе.">
+            Volunteered as an English teacher at EduLaunch school, conducting lessons for students across different levels. Over the course of this experience, I delivered 100+ hours of teaching, helping students improve their language skills and confidence.
+        </p>
+    </div>
+</template>
+
 <!-- OVERLAY -->
 <div class="details-overlay" id="details-overlay" aria-hidden="true">
     <div class="details-panel" role="dialog" aria-modal="true"></div>
@@ -1243,56 +1514,82 @@
         }
     });
 
-    // ── SHOW MORE ──
+    // ── CATEGORIES + SHOW MORE ──
     document.addEventListener('DOMContentLoaded', () => {
-        const grid = document.querySelector('.projects_grid');
-        const cards = Array.from(grid.querySelectorAll('.project_card'));
-        const SHOW = 3;
-
-        if (cards.length <= SHOW) return;
-
+        const grid = document.getElementById('projects_grid');
+        const allCards = Array.from(grid.querySelectorAll('.project_card'));
+        const SHOW_IN_ALL = 3;
+        let activeCat = 'all';
         let expanded = false;
 
-        function render() {
-            grid.querySelectorAll('.show-strip').forEach(s => s.remove());
-
-            cards.forEach((c, i) => {
-                if (expanded || i < SHOW) {
-                    c.style.display = 'flex';
-                    c.style.opacity = '0';
-                    c.style.transform = 'translateY(20px)';
-                    requestAnimationFrame(() => {
-                        c.style.transition = `opacity 0.5s ease ${(expanded ? i - SHOW : i) * 0.07}s, transform 0.5s ease ${(expanded ? i - SHOW : i) * 0.07}s`;
-                        c.style.opacity = '1';
-                        c.style.transform = 'translateY(0)';
-                    });
-                } else {
-                    c.style.display = 'none';
-                }
-            });
-
-            const strip = document.createElement('div');
-            strip.className = 'show-strip';
-            const labelEn = expanded ? 'Show less' : `Show all ${cards.length} projects`;
-            const labelRu = expanded ? 'Скрыть' : `Показать все ${cards.length} проектов`;
-            strip.innerHTML = `
-                <span class="translatable fade-text" data-en="${labelEn}" data-ru="${labelRu}"
-                    style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;">
-                    ${currentLang === 'ru' ? labelRu : labelEn}
-                </span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                     style="transform:${expanded ? 'rotate(180deg)' : 'rotate(0deg)'}">
-                    <path d="M19 9l-7 7-7-7"/>
-                </svg>`;
-            strip.addEventListener('click', () => {
-                expanded = !expanded;
-                if (!expanded) document.getElementById('personal-projects').scrollIntoView({ behavior: 'smooth' });
+        // Wire up tab buttons
+        document.querySelectorAll('.cat-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCat = btn.dataset.cat;
+                expanded = false;
+                document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
                 render();
             });
-            grid.appendChild(strip);
+        });
+
+        function visibleCards() {
+            if (activeCat === 'all') return allCards;
+            return allCards.filter(c => c.dataset.category === activeCat);
+        }
+
+        function render() {
+            // Remove any existing strip
+            grid.querySelectorAll('.show-strip').forEach(s => s.remove());
+
+            const visible = visibleCards();
+            const total = visible.length;
+            const useShowMore = activeCat === 'all' && !expanded;
+
+            allCards.forEach(c => { c.style.display = 'none'; });
+
+            const toShow = useShowMore ? visible.slice(0, SHOW_IN_ALL) : visible;
+
+            toShow.forEach((c, i) => {
+                c.style.display = 'flex';
+                c.style.opacity = '0';
+                c.style.transform = 'translateY(18px)';
+                requestAnimationFrame(() => {
+                    c.style.transition = `opacity 0.45s ease ${i * 0.06}s, transform 0.45s ease ${i * 0.06}s`;
+                    c.style.opacity = '1';
+                    c.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Show-more strip only on "All" tab when collapsed
+            if (activeCat === 'all' && total > SHOW_IN_ALL) {
+                const strip = document.createElement('div');
+                strip.className = 'show-strip';
+                const labelEn = expanded ? 'Show less' : `Show all ${total} entries`;
+                const labelRu = expanded ? 'Скрыть' : `Показать все ${total}`;
+                strip.innerHTML = `
+                    <span class="translatable fade-text" data-en="${labelEn}" data-ru="${labelRu}"
+                        style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;">
+                        ${currentLang === 'ru' ? labelRu : labelEn}
+                    </span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         style="transform:${expanded ? 'rotate(180deg)' : 'rotate(0deg)'}">
+                        <path d="M19 9l-7 7-7-7"/>
+                    </svg>`;
+                strip.addEventListener('click', () => {
+                    expanded = !expanded;
+                    if (!expanded) document.getElementById('personal-projects').scrollIntoView({ behavior: 'smooth' });
+                    render();
+                });
+                grid.appendChild(strip);
+            }
         }
 
         render();
+
+        // Re-click active tab when lang changes to refresh strip label
+        const origChangeLang = window.changeLanguage;
+        // handled by translatable spans already
     });
 
     // ── SCROLL REVEAL ──
