@@ -171,6 +171,7 @@
         /* ── HERO ── */
         .hero {
             position: relative;
+            overflow: hidden;
             padding: 200px 20px 80px;
             text-align: center;
             max-width: 900px;
@@ -533,6 +534,10 @@
         }
 
         .details-body { padding: 40px; }
+
+        .details-actions {
+            display: flex; flex-wrap: wrap; gap: 12px;
+        }
 
         .details-lead {
             font-size: 1.1rem; line-height: 1.75;
@@ -900,11 +905,11 @@
         <div class="cat-tabs" id="cat-tabs">
             <button class="cat-tab active" data-cat="all">
                 <span class="translatable" data-en="All" data-ru="Все">All</span>
-                <span class="cat-count" id="count-all">15</span>
+                <span class="cat-count" id="count-all">17</span>
             </button>
             <button class="cat-tab" data-cat="project">
                 <span class="translatable" data-en="Projects" data-ru="Проекты">Projects</span>
-                <span class="cat-count" id="count-project">4</span>
+                <span class="cat-count" id="count-project">5</span>
             </button>
             <button class="cat-tab" data-cat="volunteering">
                 <span class="translatable" data-en="Volunteering" data-ru="Волонтерство">Volunteering</span>
@@ -912,14 +917,14 @@
             </button>
             <button class="cat-tab" data-cat="award">
                 <span class="translatable" data-en="Awards" data-ru="Награды">Awards</span>
-                <span class="cat-count" id="count-award">3</span>
+                <span class="cat-count" id="count-award">4</span>
             </button>
         </div>
     </div>
 
     <div class="projects_grid" id="projects_grid">
 
-        <div class="project_card personal_project reveal" data-target="project-website-1" data-category="project">
+        <div class="project_card personal_project reveal" data-target="project-website-1" data-category="project" data-project-rank="1">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
                 <h3 class="translatable fade-text" data-en="GAHP Project" data-ru="Проект GAHP">GAHP Project</h3>
@@ -934,7 +939,7 @@
             </div>
         </div>
 
-        <div class="project_card personal_project reveal" data-target="caass-website" data-category="project">
+        <div class="project_card personal_project reveal" data-target="caass-website" data-category="project" data-project-rank="3">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
                 <h3 class="translatable fade-text" data-en="CAASS Website" data-ru="Сайт CAASS">CAASS Website</h3>
@@ -949,7 +954,22 @@
             </div>
         </div>
 
-        <div class="project_card personal_project reveal" data-target="project-website-2" data-category="project">
+        <div class="project_card personal_project reveal" data-target="bizzy-website" data-category="project" data-project-rank="2">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Commercial Website / July 2026" data-ru="Коммерческий сайт / Июль 2026">Commercial Website / July 2026</span>
+                <h3 class="translatable fade-text" data-en="Bizzy" data-ru="Bizzy">Bizzy</h3>
+                <p class="translatable fade-text"
+                   data-en="A custom-built AI assistant that helps small businesses spend less time managing social media"
+                   data-ru="ИИ-помощник, созданный на заказ, чтобы малый бизнес тратил меньше времени на ведение соцсетей">
+                    A custom-built AI assistant that helps small businesses spend less time managing social media
+                </p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
+        <div class="project_card personal_project reveal" data-target="project-website-2" data-category="project" data-project-rank="4">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Website / 2025" data-ru="Сайт / 2025">Website / 2025</span>
                 <h3 class="translatable fade-text" data-en="Ryleyev Website" data-ru="Сайт Рылеева">Ryleyev Website</h3>
@@ -964,7 +984,7 @@
             </div>
         </div>
 
-        <div class="project_card personal_project reveal" data-target="project-website-3" data-category="project">
+        <div class="project_card personal_project reveal" data-target="project-website-3" data-category="project" data-project-rank="5">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
                 <h3 class="translatable fade-text" data-en="YRA Website" data-ru="YRA Веб-проект">YRA Website</h3>
@@ -1089,6 +1109,21 @@
             </div>
         </div>
 
+        <div class="project_card reveal" data-target="award-ai-for-everyone" data-category="award">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Coursera Certificate / 2026" data-ru="Сертификат Coursera / 2026">Coursera Certificate / 2026</span>
+                <h3 class="translatable fade-text" data-en="AI For Everyone" data-ru="AI For Everyone">AI For Everyone</h3>
+                <p class="translatable fade-text"
+                   data-en="Official Coursera certificate for completing the DeepLearning.AI course"
+                   data-ru="Официальный сертификат Coursera о прохождении курса DeepLearning.AI">
+                    Official Coursera certificate for completing the DeepLearning.AI course
+                </p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
         <div class="project_card reveal" data-target="cert-new" data-category="volunteering">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Certificate / 2026" data-ru="Сертификат / 2026">Certificate / 2026</span>
@@ -1167,6 +1202,23 @@
             This platform was created by me for a volunteer non-profit project 'Global Alliance for Human Potential', which I also created to help teenagers get free education.
         </p>
         <button class="view-cert-btn" onclick="window.open('https://gahpproject.netlify.app/', '_blank')">
+            <span class="translatable fade-text" data-en="Visit Website" data-ru="Перейти на сайт">Visit Website</span> <span>→</span>
+        </button>
+    </div>
+</template>
+
+<template id="bizzy-website">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="Bizzy — AI for Small Business" data-ru="Bizzy — ИИ для малого бизнеса">Bizzy — AI for Small Business</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="A commercial project created for a client in July 2026. Bizzy uses Gemini AI to turn uploaded photos into ready-to-post social media captions in a chosen tone. The service helps small business owners maintain a professional online presence while spending less time on content creation and social media management."
+           data-ru="Коммерческий проект, созданный на заказ в июле 2026 года. Bizzy использует ИИ Gemini, чтобы превращать загруженные фотографии в готовые публикации для соцсетей с выбранным тоном. Сервис помогает владельцам малого бизнеса поддерживать профессиональное онлайн-присутствие и тратить меньше времени на создание контента и ведение соцсетей.">
+            A commercial project created for a client in July 2026. Bizzy uses Gemini AI to turn uploaded photos into ready-to-post social media captions in a chosen tone. The service helps small business owners maintain a professional online presence while spending less time on content creation and social media management.
+        </p>
+        <button class="view-cert-btn" onclick="window.open('https://bizzy-tan.vercel.app/', '_blank')">
             <span class="translatable fade-text" data-en="Visit Website" data-ru="Перейти на сайт">Visit Website</span> <span>→</span>
         </button>
     </div>
@@ -1393,6 +1445,28 @@
     </div>
 </template>
 
+<template id="award-ai-for-everyone">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="AI For Everyone — Coursera" data-ru="AI For Everyone — Coursera">AI For Everyone — Coursera</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="Official Coursera certificate for completing the AI For Everyone course by DeepLearning.AI on June 22, 2026. The course gave me enough practical understanding of AI to build Bizzy — a commercial Gemini-powered project that helps small businesses create social media content and save time."
+           data-ru="Официальный сертификат Coursera о прохождении курса AI For Everyone от DeepLearning.AI 22 июня 2026 года. Полученных знаний об ИИ мне хватило, чтобы написать Bizzy — коммерческий проект на базе Gemini, который помогает малому бизнесу создавать контент для соцсетей и экономить время.">
+            Official Coursera certificate for completing the AI For Everyone course by DeepLearning.AI on June 22, 2026. The course gave me enough practical understanding of AI to build Bizzy — a commercial Gemini-powered project that helps small businesses create social media content and save time.
+        </p>
+        <div class="details-actions">
+            <button class="view-cert-btn" onclick="openFullImage('AI-for-everyone-certificate.png')">
+                <span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>→</span>
+            </button>
+            <button class="view-cert-btn" onclick="window.open('https://bizzy-tan.vercel.app/', '_blank')">
+                <span class="translatable fade-text" data-en="View Bizzy Project" data-ru="Посмотреть проект Bizzy">View Bizzy Project</span> <span>→</span>
+            </button>
+        </div>
+    </div>
+</template>
+
 
 <template id="cert-edulaunch">
     <div class="details-head">
@@ -1535,7 +1609,11 @@
 
         function visibleCards() {
             if (activeCat === 'all') return allCards;
-            return allCards.filter(c => c.dataset.category === activeCat);
+            const cards = allCards.filter(c => c.dataset.category === activeCat);
+            if (activeCat === 'project') {
+                return cards.sort((a, b) => Number(a.dataset.projectRank) - Number(b.dataset.projectRank));
+            }
+            return cards;
         }
 
         function render() {
@@ -1551,6 +1629,7 @@
             const toShow = useShowMore ? visible.slice(0, SHOW_IN_ALL) : visible;
 
             toShow.forEach((c, i) => {
+                grid.appendChild(c);
                 c.style.display = 'flex';
                 c.style.opacity = '0';
                 c.style.transform = 'translateY(18px)';
