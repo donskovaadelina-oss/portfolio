@@ -905,7 +905,7 @@
         <div class="cat-tabs" id="cat-tabs">
             <button class="cat-tab active" data-cat="all">
                 <span class="translatable" data-en="All" data-ru="Все">All</span>
-                <span class="cat-count" id="count-all">17</span>
+                <span class="cat-count" id="count-all">19</span>
             </button>
             <button class="cat-tab" data-cat="project">
                 <span class="translatable" data-en="Projects" data-ru="Проекты">Projects</span>
@@ -913,18 +913,33 @@
             </button>
             <button class="cat-tab" data-cat="volunteering">
                 <span class="translatable" data-en="Volunteering" data-ru="Волонтерство">Volunteering</span>
-                <span class="cat-count" id="count-volunteering">8</span>
+                <span class="cat-count" id="count-volunteering">9</span>
             </button>
             <button class="cat-tab" data-cat="award">
                 <span class="translatable" data-en="Awards" data-ru="Награды">Awards</span>
-                <span class="cat-count" id="count-award">4</span>
+                <span class="cat-count" id="count-award">5</span>
             </button>
         </div>
     </div>
 
     <div class="projects_grid" id="projects_grid">
 
-        <div class="project_card personal_project reveal" data-target="project-website-1" data-category="project" data-project-rank="1">
+        <div class="project_card reveal" data-target="iymc-ambassador" data-category="volunteering" data-all-rank="1">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Official Ambassador" data-ru="Официальный амбассадор">Official Ambassador</span>
+                <h3 class="translatable fade-text" data-en="IYMC Ambassador" data-ru="Амбассадор IYMC">IYMC Ambassador</h3>
+                <p class="translatable fade-text"
+                   data-en="Official ambassador of the International Youth Math Challenge"
+                   data-ru="Официальный амбассадор Международной математической олимпиады IYMC">
+                    Official ambassador of the International Youth Math Challenge
+                </p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
+        <div class="project_card personal_project reveal" data-target="project-website-1" data-category="project" data-project-rank="1" data-all-rank="2">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Website / 2026" data-ru="Сайт / 2026">Website / 2026</span>
                 <h3 class="translatable fade-text" data-en="GAHP Project" data-ru="Проект GAHP">GAHP Project</h3>
@@ -954,7 +969,7 @@
             </div>
         </div>
 
-        <div class="project_card personal_project reveal" data-target="bizzy-website" data-category="project" data-project-rank="2">
+        <div class="project_card personal_project reveal" data-target="bizzy-website" data-category="project" data-project-rank="2" data-all-rank="3">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Commercial Website / July 2026" data-ru="Коммерческий сайт / Июль 2026">Commercial Website / July 2026</span>
                 <h3 class="translatable fade-text" data-en="Bizzy" data-ru="Bizzy">Bizzy</h3>
@@ -1087,6 +1102,21 @@
             </div>
         </div>
 
+        <div class="project_card reveal" data-target="award-novahack" data-category="award">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Hackathon / 2nd Place" data-ru="Хакатон / 2 место">Hackathon / 2nd Place</span>
+                <h3 class="translatable fade-text" data-en="NovaHack" data-ru="NovaHack">NovaHack</h3>
+                <p class="translatable fade-text"
+                   data-en="2nd place among 100 teams with the OneRoom Copilot project"
+                   data-ru="2 место из 100 команд с проектом OneRoom Copilot">
+                    2nd place among 100 teams with the OneRoom Copilot project
+                </p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
         <div class="project_card reveal" data-target="award-kuban" data-category="award">
             <div>
                 <span class="project_tag translatable fade-text" data-en="Award / 2025" data-ru="Награда / 2025">Award / 2025</span>
@@ -1190,6 +1220,28 @@
 </footer>
 
 <!-- TEMPLATES -->
+<template id="iymc-ambassador">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="Official IYMC Ambassador" data-ru="Официальный амбассадор IYMC">Official IYMC Ambassador</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="I am an official ambassador of the International Youth Math Challenge (IYMC), an international educational mathematics competition. In this role, I represent IYMC in my community, inspire students to engage with mathematics and help build an active international network of young problem-solvers. My official ambassador profile lists me as a Newcomer Ambassador in Moscow, Russia."
+           data-ru="Я являюсь официальным амбассадором International Youth Math Challenge (IYMC) — международной образовательной математической олимпиады. В этой роли я представляю IYMC в своём сообществе, мотивирую школьников заниматься математикой и помогаю развивать международное сообщество молодых участников. На официальной странице я указана как Newcomer Ambassador из Москвы, Россия.">
+            I am an official ambassador of the International Youth Math Challenge (IYMC), an international educational mathematics competition. In this role, I represent IYMC in my community, inspire students to engage with mathematics and help build an active international network of young problem-solvers. My official ambassador profile lists me as a Newcomer Ambassador in Moscow, Russia.
+        </p>
+        <div class="details-actions">
+            <button class="view-cert-btn" onclick="window.open('https://iymc.info/en/anikolaevna', '_blank')">
+                <span class="translatable fade-text" data-en="View Ambassador Profile" data-ru="Посмотреть профиль амбассадора">View Ambassador Profile</span> <span>→</span>
+            </button>
+            <button class="view-cert-btn" onclick="window.open('https://iymc.info/en/', '_blank')">
+                <span class="translatable fade-text" data-en="Visit IYMC" data-ru="Перейти на сайт IYMC">Visit IYMC</span> <span>→</span>
+            </button>
+        </div>
+    </div>
+</template>
+
 <template id="project-website-1">
     <div class="details-head">
         <div class="details-title translatable fade-text" data-en="GAHP Project" data-ru="Проект GAHP">GAHP Project</div>
@@ -1411,6 +1463,28 @@
     </div>
 </template>
 
+<template id="award-novahack">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="NovaHack — 2nd Place" data-ru="NovaHack — 2 место">NovaHack — 2nd Place</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="I took 2nd place among 100 teams at the NovaHack hackathon with OneRoom Copilot, a solo project for the Education & Human Development track. The AI-powered service helps teachers in multi-grade schools turn several classes taught in one room into a coordinated lesson plan with attention rotations, differentiated tasks and answer keys."
+           data-ru="Я заняла 2 место среди 100 команд на хакатоне NovaHack с OneRoom Copilot — сольным проектом для трека Education & Human Development. ИИ-сервис помогает учителям малокомплектных школ превращать работу с несколькими классами в одном кабинете в согласованный план урока с ротацией внимания, заданиями разного уровня и ключами для проверки.">
+            I took 2nd place among 100 teams at the NovaHack hackathon with OneRoom Copilot, a solo project for the Education & Human Development track. The AI-powered service helps teachers in multi-grade schools turn several classes taught in one room into a coordinated lesson plan with attention rotations, differentiated tasks and answer keys.
+        </p>
+        <div class="details-actions">
+            <button class="view-cert-btn" onclick="window.open('https://github.com/donskovaadelina-oss/OneRoomCopilot', '_blank')">
+                <span class="translatable fade-text" data-en="View Repository" data-ru="Посмотреть репозиторий">View Repository</span> <span>→</span>
+            </button>
+            <button class="view-cert-btn" onclick="window.open('#', '_blank')">
+                <span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>→</span>
+            </button>
+        </div>
+    </div>
+</template>
+
 <template id="award-kuban">
     <div class="details-head">
         <div class="details-title translatable fade-text" data-en="Kuban University Olimpiad" data-ru="Кубанская Университетская Олимпиада">Kuban University Olimpiad</div>
@@ -1608,7 +1682,13 @@
         });
 
         function visibleCards() {
-            if (activeCat === 'all') return allCards;
+            if (activeCat === 'all') {
+                return [...allCards].sort((a, b) => {
+                    const rankA = Number(a.dataset.allRank || 1000);
+                    const rankB = Number(b.dataset.allRank || 1000);
+                    return rankA - rankB || allCards.indexOf(a) - allCards.indexOf(b);
+                });
+            }
             const cards = allCards.filter(c => c.dataset.category === activeCat);
             if (activeCat === 'project') {
                 return cards.sort((a, b) => Number(a.dataset.projectRank) - Number(b.dataset.projectRank));
