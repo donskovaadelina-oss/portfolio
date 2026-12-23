@@ -905,7 +905,7 @@
         <div class="cat-tabs" id="cat-tabs">
             <button class="cat-tab active" data-cat="all">
                 <span class="translatable" data-en="All" data-ru="Все">All</span>
-                <span class="cat-count" id="count-all">19</span>
+                <span class="cat-count" id="count-all">22</span>
             </button>
             <button class="cat-tab" data-cat="project">
                 <span class="translatable" data-en="Projects" data-ru="Проекты">Projects</span>
@@ -917,7 +917,7 @@
             </button>
             <button class="cat-tab" data-cat="award">
                 <span class="translatable" data-en="Awards" data-ru="Награды">Awards</span>
-                <span class="cat-count" id="count-award">5</span>
+                <span class="cat-count" id="count-award">8</span>
             </button>
         </div>
     </div>
@@ -1159,6 +1159,28 @@
                    data-ru="Официальный сертификат Coursera о прохождении курса DeepLearning.AI">
                     Official Coursera certificate for completing the DeepLearning.AI course
                 </p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
+        <div class="project_card reveal" id="award-vk-bootcamp-card" data-target="award-vk-bootcamp" data-category="award">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Certificate / July 2026" data-ru="Сертификат / Июль 2026">Certificate / July 2026</span>
+                <h3 class="translatable fade-text" data-en="VK Tech / VK Education" data-ru="VK Tech / VK Education">VK Tech / VK Education</h3>
+                <p class="translatable fade-text" data-en="AI IT Bootcamp, July 27–31" data-ru="IT-буткемп по искусственному интеллекту, 27–31 июля">AI IT Bootcamp, July 27–31</p>
+            </div>
+            <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
+                View Details <span class="arrow">→</span>
+            </div>
+        </div>
+
+        <div class="project_card reveal" id="award-alfa-smena-card" data-target="award-alfa-smena" data-category="award">
+            <div>
+                <span class="project_tag translatable fade-text" data-en="Team Award / August 2026" data-ru="Командная награда / Август 2026">Team Award / August 2026</span>
+                <h3 class="translatable fade-text" data-en="Alfa Future Smena" data-ru="Альфа-Будущее Смена">Alfa Future Smena</h3>
+                <p class="translatable fade-text" data-en="HSE special nomination: Most Scientific and Technological Solution" data-ru="Специальная номинация НИУ ВШЭ: Самое научно-технологическое решение">HSE special nomination: Most Scientific and Technological Solution</p>
             </div>
             <div class="card-link translatable fade-text" data-en="View Details" data-ru="Подробнее">
                 View Details <span class="arrow">→</span>
@@ -1580,6 +1602,47 @@
         <button class="view-cert-btn" onclick="openFullImage('EduLaunch_Certificate_141_Hours.png')">
             <span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>→</span>
         </button>
+    </div>
+</template>
+
+<template id="award-vk-bootcamp">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="VK Tech / VK Education — AI IT Bootcamp" data-ru="VK Tech / VK Education — IT-буткемп по ИИ">VK Tech / VK Education — AI IT Bootcamp</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="Certificate for completing the educational IT Bootcamp in artificial intelligence, organized by VK Tech and VK Education, July 27–31, 2026."
+           data-ru="Сертификат о прохождении образовательного IT-буткемпа по искусственному интеллекту от VK Tech и VK Education, 27–31 июля 2026 года.">
+            Certificate for completing the educational IT Bootcamp in artificial intelligence, organized by VK Tech and VK Education, July 27–31, 2026.
+        </p>
+        <div class="details-actions">
+            <button class="view-cert-btn" onclick="window.open('VK-Education-AI-Bootcamp-2026.pdf', '_blank', 'noopener')">
+                <span class="translatable fade-text" data-en="View Certificate" data-ru="Посмотреть сертификат">View Certificate</span> <span>→</span>
+            </button>
+        </div>
+    </div>
+</template>
+
+<template id="award-alfa-smena">
+    <div class="details-head">
+        <div class="details-title translatable fade-text" data-en="Alfa Future Smena — HSE Special Award" data-ru="Альфа-Будущее Смена — специальная награда НИУ ВШЭ">Alfa Future Smena — HSE Special Award</div>
+        <button class="details-close" type="button">✕</button>
+    </div>
+    <div class="details-body">
+        <p class="details-lead translatable fade-text"
+           data-en="Completed the Alfa Future Smena career guidance camp for school students. On August 21, 2026, my team presented a project in the final and won the HSE University special nomination for the Most Scientific and Technological Solution."
+           data-ru="Прошла профориентационный лагерь для школьников «Альфа-Будущее Смена». 21 августа 2026 года моя команда представила проект в финале и победила в специальной номинации НИУ ВШЭ «Самое научно-технологическое решение».">
+            Completed the Alfa Future Smena career guidance camp for school students. On August 21, 2026, my team presented a project in the final and won the HSE University special nomination for the Most Scientific and Technological Solution.
+        </p>
+        <div class="details-actions">
+            <button class="view-cert-btn" onclick="window.open('Alfa-Future-Smena-Participant-2026.pdf', '_blank', 'noopener')">
+                <span class="translatable fade-text" data-en="View Participant Diploma" data-ru="Посмотреть диплом участника">View Participant Diploma</span> <span>→</span>
+            </button>
+            <button class="view-cert-btn" onclick="window.open('Alfa-Future-Smena-HSE-Award-2026.pdf', '_blank', 'noopener')">
+                <span class="translatable fade-text" data-en="View HSE Award Certificate" data-ru="Посмотреть сертификат о победе в номинации">View HSE Award Certificate</span> <span>→</span>
+            </button>
+        </div>
     </div>
 </template>
 
